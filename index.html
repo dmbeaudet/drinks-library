@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dave's Drinks Library</title>
+<style>
+  :root {
+    --bg: #14100d;
+    --card: #211a14;
+    --card-edge: #3a2d20;
+    --text: #f2e9dc;
+    --muted: #b8a88f;
+    --accent: #e0a458;
+    --accent-soft: #f5d9ae;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+  }
+  header {
+    text-align: center;
+    padding: 3rem 1rem 1.5rem;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-soft);
+  }
+  header p {
+    margin: 0.5rem auto 0;
+    max-width: 36rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .search {
+    display: block;
+    margin: 1.5rem auto 0;
+    width: min(28rem, 90vw);
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--card-edge);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .search:focus { outline: 2px solid var(--accent); }
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  article {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+  }
+  article h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    color: var(--accent-soft);
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .rating {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  h3 {
+    margin: 1rem 0 0.3rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.15rem 0; }
+  p { margin: 0.3rem 0; }
+  .notes { color: var(--muted); font-style: italic; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 1rem 2.5rem;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dave's Drinks Library</h1>
+  <p>Cocktails as actually made at home — citrus, maple syrup in place of simple, and a pinch of salt.</p>
+  <input class="search" id="search" type="search" placeholder="Search drinks, ingredients…" aria-label="Search drinks">
+</header>
+<main id="drinks">
+
+<article>
+  <h2>Indigo Gimlet<span class="rating">Great</span></h2>
+  <div class="meta">Made November 25, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz Empress 1908 gin</li>
+    <li>3/4 oz fresh lime juice</li>
+    <li>1/2 oz maple syrup</li>
+    <li>Pinch of salt</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake hard with ice and strain into a coupe, or over fresh ice in a rocks glass. The lime turns it pink-purple in the glass.</p>
+  <h3>Notes</h3>
+  <p class="notes">Liz's verdict — she said it was great.</p>
+</article>
+
+<article>
+  <h2>Maple Old Fashioned<span class="rating">Liked it a lot</span></h2>
+  <div class="meta">Made November 22, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz Bulleit rye whiskey</li>
+    <li>1/4 oz maple syrup</li>
+    <li>2–3 dashes orange bitters</li>
+    <li>Orange peel</li>
+    <li>Cherry</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Stir with ice, strain over a large cube, express an orange peel over the top, add a cherry.</p>
+  <h3>Notes</h3>
+  <p class="notes">Made with Bulleit rye whiskey; orange bitters in place of Angostura; maple syrup in place of simple syrup; cherry added as garnish. Erin thought it was a little sweet.</p>
+</article>
+
+<article>
+  <h2>Maple Margarita (Traditional)<span class="rating">Good</span></h2>
+  <div class="meta">Made November 21, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz blanco tequila</li>
+    <li>1 oz fresh lime juice</li>
+    <li>3/4 oz Cointreau</li>
+    <li>1/2 oz maple syrup</li>
+    <li>Pinch of salt</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake hard with ice, strain over fresh ice into a large stemmed glass.</p>
+  <h3>Notes</h3>
+  <p class="notes">Traditional-ingredients version of the Nov 7 pantry Maple Margarita — Cointreau for the limoncello, fresh lime juice for the lemon and True Lime.</p>
+</article>
+
+<article>
+  <h2>Maple Margarita<span class="rating">Surprisingly good</span></h2>
+  <div class="meta">Made November 7, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz tequila</li>
+    <li>3/4 oz limoncello (standing in for orange liqueur)</li>
+    <li>3/4 oz fresh lemon juice</li>
+    <li>2 packets True Lime, dissolved in a splash of water</li>
+    <li>1/2 oz maple syrup</li>
+    <li>Pinch of salt</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake hard with ice, strain over fresh ice in a rocks glass, lemon twist on top.</p>
+  <h3>Notes</h3>
+  <p class="notes">Improvised from what was on hand Nov 7, 2026 — no fresh lime or triple sec in the house. Limoncello covers the orange liqueur slot; lemon juice plus True Lime stands in for lime. Tropical variant considered: add 1 oz pineapple juice, cut lemon to 1/2 oz and True Lime to 1 packet, maple down to a bar spoon.</p>
+</article>
+
+<article>
+  <h2>Maple Lemon Drop<span class="rating">Great results</span></h2>
+  <div class="meta">Made November 6, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz Ketel One vodka</li>
+    <li>1 oz fresh lemon juice</li>
+    <li>½ oz orange liqueur — Cointreau or Solerno blood orange liqueur (either/or)</li>
+    <li>½ oz maple syrup</li>
+    <li>Pinch of salt</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake hard with ice, fine-strain into a chilled coupe, and express a lemon twist over the top. Optional: a half sugared rim — there when you want it, gone when you don't.</p>
+  <h3>Notes</h3>
+  <p class="notes">The Nov 6 make actually used Solerno blood orange liqueur in place of the Cointreau — the recipe now lists the orange liqueur as either/or. Maple runs sweeter than simple syrup, so ½ oz is the starting point; add a touch more for a rounder drink.</p>
+</article>
+
+<article>
+  <h2>Grapefruit Gimlet<span class="rating">Very good</span></h2>
+  <div class="meta">Made November 5, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>2 oz indigo gin (Empress 1908-style)</li>
+    <li>1 oz fresh grapefruit juice</li>
+    <li>½ oz fresh lime juice</li>
+    <li>½ oz maple syrup — in place of simple syrup</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake with ice, strain into a chilled coupe, and garnish with a grapefruit twist.</p>
+  <h3>Notes</h3>
+  <p class="notes">The grapefruit's citrus shifts the indigo gin's color from deep indigo to pink-purple as it mixes. Tip for next time: a pinch of salt in the shaker sharpens the grapefruit.</p>
+</article>
+
+<article>
+  <h2>The Neighbor<span class="rating">Excellent!</span></h2>
+  <div class="meta">Made October 17, 2026</div>
+  <h3>Ingredients</h3>
+  <ul>
+    <li>3 parts Empress gin</li>
+    <li>1 part dry vermouth</li>
+    <li>3/4 part lavender syrup</li>
+    <li>1.5 parts lime juice</li>
+  </ul>
+  <h3>Method</h3>
+  <p>Shake with ice and strain.</p>
+  <h3>Notes</h3>
+  <p class="notes">Recipe from Downey — a drink made together a few weeks before Nov 7, 2026. Serving note: for Erin's, don't overdo the syrup.</p>
+</article>
+
+</main>
+<footer>From Dave's home bar — recipes recorded as made, ratings in the taster's own words.</footer>
+<script>
+  const input = document.getElementById('search');
+  const cards = Array.from(document.querySelectorAll('#drinks article'));
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    for (const card of cards) {
+      card.classList.toggle('hidden', q !== '' && !card.textContent.toLowerCase().includes(q));
+    }
+  });
+</script>
+</body>
+</html>
